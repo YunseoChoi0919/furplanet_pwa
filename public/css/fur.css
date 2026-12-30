@@ -1,12 +1,12 @@
 @font-face {
   font-family: 'Heejoy';
-  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Regular.woff2') format('woff2');
+  src: url('../fonts/HEEJOY-Regular.woff2') format('woff2');
   font-display: swap;
 }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #131219; }
 html, body { overscroll-behavior: none; }
 canvas { display: block; touch-action: none; }
-.topbar { position: fixed; top: 0; left: 50%; transform: translateX(-50%); width: min(100%, 480px); box-sizing: border-box; z-index: 10; display: flex; gap: 4px; padding: 10px 12px; background: rgba(27, 26, 36, .7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.topbar { position: fixed; top: 0; left: 50%; transform: translateX(-50%); width: min(100%, 480px); box-sizing: border-box; z-index: 10; display: flex; gap: 4px; padding: calc(10px + env(safe-area-inset-top)) 12px 10px; background: rgba(27, 26, 36, .7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .topbar a:first-child { margin-right: auto; } /* 갤러리는 왼쪽, 나머지는 오른쪽 */
 .topbar a { position: relative; isolation: isolate; padding: 8px clamp(8px, 3vw, 16px); font: min(23px, 5.8vw) 'Heejoy', sans-serif; white-space: nowrap; color: #fff6ec; text-decoration: none; }
 .topbar a::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 999px; background: radial-gradient(ellipse, rgba(217, 165, 150, .75), rgba(179, 169, 196, .35) 55%, transparent 75%); filter: blur(7px); opacity: 0; transition: opacity .25s; }
@@ -54,7 +54,7 @@ canvas { display: block; touch-action: none; }
 .home { position: fixed; right: max(14px, calc(50% - 226px)); bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 5; padding: 8px 14px; border: 1px solid rgba(255, 246, 236, .28); border-radius: 999px; background: rgba(27, 26, 36, .75); color: #fff6ec; font: 1rem 'Heejoy', sans-serif; text-decoration: none; }
 
 /* 쓰다듬는 털뭉치의 이름과 만든 날 (상단 메뉴 아래) */
-.fur-title { position: fixed; top: 86px; left: 50%; transform: translateX(-50%); width: min(90%, 440px); z-index: 5; pointer-events: none; text-align: center; color: #fff6ec; font-family: 'Heejoy', sans-serif; }
+.fur-title { position: fixed; top: calc(86px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: min(90%, 440px); z-index: 5; pointer-events: none; text-align: center; color: #fff6ec; font-family: 'Heejoy', sans-serif; }
 .fur-name { margin: 0; font: 1.8rem 'Heejoy', sans-serif; overflow-wrap: anywhere; text-shadow: 0 0 10px rgba(217, 165, 150, .55), 0 0 28px rgba(179, 169, 196, .7); }
 .fur-date { margin: 4px 0 0; font-size: .95rem; color: #b3a9c4; }
 .fur-hint { position: fixed; left: 50%; transform: translateX(-50%); z-index: 5; margin: 0; white-space: nowrap; pointer-events: none; font: 1.14rem 'Heejoy', sans-serif; color: #fff6ec; opacity: .7; }

@@ -6,7 +6,7 @@ html { background: #131219; }
 body { margin: 0; font-family: 'Heejoy', 'Jua', sans-serif; background: #131219; color: var(--cream); }
 /* 컴퓨터에서도 폰 크기로 */
 #app { max-width: 480px; min-height: 100vh; margin: 0 auto; position: relative; }
-.screen { display: flex; min-height: 100vh; padding: 20px; flex-direction: column; }
+.screen { display: flex; min-height: 100vh; padding: calc(20px + env(safe-area-inset-top)) 20px 20px; flex-direction: column; }
 h1, h2 { font-weight: 400; letter-spacing: .04em; text-shadow: var(--glow); }
 h1 { margin: 0; font-size: 2rem; }
 h2 { margin: 0 0 12px; font-size: 1.8rem; }
@@ -48,7 +48,7 @@ input:focus { outline: none; background-image: url("data:image/svg+xml,%3Csvg xm
 .links { display: flex; justify-content: center; gap: 12px; }
 
 /* 갤러리 */
-.screen .topbar { display: flex; gap: 4px; align-items: center; margin: -20px -20px 16px; padding: 10px 12px; position: sticky; top: 0; z-index: 3; background: rgba(27, 26, 36, .7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.screen .topbar { display: flex; gap: 4px; align-items: center; margin: calc(-20px - env(safe-area-inset-top)) -20px 16px; padding: calc(10px + env(safe-area-inset-top)) 12px 10px; position: sticky; top: 0; z-index: 3; background: rgba(27, 26, 36, .7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .topbar a:first-child { margin-right: auto; } /* 갤러리는 왼쪽, 나머지는 오른쪽 */
 .topbar a { position: relative; isolation: isolate; padding: 8px clamp(8px, 3vw, 16px); font-size: min(1.45rem, 5.8vw); white-space: nowrap; color: var(--cream); text-decoration: none; }
 .topbar a:hover { opacity: .75; }
